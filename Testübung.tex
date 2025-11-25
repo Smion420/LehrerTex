@@ -1,12 +1,58 @@
-\documentclass[uebungsblatt]{LehrerTex}
+\documentclass{article}
+\usepackage{LehrerTex}
+\usepackage{multicol}
+\usepackage{enumitem}
 
 \begin{document}
+\pagestyle{empty}
+\section{Fülle die Zahlenpyramiden aus}
+\zahlenpyramide{
+{$\frac{1}{2}$, $\frac{1}{3}$, $\frac{1}{6}$, $\frac{1}{2}$},
+{,,},
+{,},
+{}
+}
 
-\mathsheettitle[Quadratische Funktionen][1.1.1970][10b]{}
+% Mittlere Pyramide (4 Ebenen, mit negativen Brüchen)
+\vspace{-4cm}\hspace{7cm}
+\zahlenpyramide{
+{, $-\frac{1}{4}$, $\frac{3}{4}$, },
+{, $\frac{1}{2}$, },
+{$\frac{3}{4}$, },
+{$\frac{5}{2}$}
+}
+\vspace{2cm}
+% Schwere Pyramide (5 Ebenen)
+\zahlenpyramide{
+{$\frac{1}{2}$, , $\frac{5}{6}$, , $1$},
+{$\frac{7}{6}$, , $2$, $\frac{13}{6}$},
+{,,},
+{,},
+{}
+}
+\vspace{-5cm}\hspace{7cm}
+% Sehr schwere Pyramide (5 Ebenen, mit vielen negativen Brüchen)
+\zahlenpyramide{
+{$\frac{1}{2}$,, $\frac{2}{3}$, , },
+{$\frac{1}{6}$, , $\frac{1}{2}$, },
+{, , },
+{,},
+{$\frac{7}{2}$}
+}
+\section{Für Experten: Ergänze die fehlenden Zahlen}
+\begin{multicols}{2}
+\begin{enumerate}[label=\alph*)]
+\item \(\displaystyle \frac{1}{2} + \frac{ }{3} = \frac{5}{6}\)
+\item \(\displaystyle \frac{2}{3} - \frac{1}{ } = \frac{1}{6}\)
+\item \(\displaystyle \frac{1}{4} + \frac{ }{8} + \frac{1}{2} = 1\)
+\item \(\displaystyle \frac{3}{ } - \frac{1}{4} = \frac{1}{2}\)
+\item \(\displaystyle \frac{ }{5} + \frac{2}{3} = \frac{16}{15}\)
+\item \(\displaystyle \frac{1}{3} - \frac{2}{ } = -\frac{1}{6}\)
+\item \(\displaystyle \frac{3}{4} - \frac{ }{12} = \frac{1}{3}\)
+\item \(\displaystyle \frac{5}{6} - \frac{2}{ } = \frac{1}{3}\)
+\item \(\displaystyle \frac{ }{4} + \frac{1}{3} - \frac{1}{2} = \frac{1}{12}\)
+\item \(\displaystyle \frac{1}{2} + \frac{1}{ } - \frac{1}{3} = \frac{5}{12}\)
+\end{enumerate}
+\end{multicols}
 
-\aufgabe[4cm]{Bestimme die Nullstellen der Funktion \(f(x) = x^2 - 4x + 3\).}
-\teilaufgabe[2cm]{Faktorisiere die Funktion.}
-\teilaufgabe[3cm]{Berechne die Lösungen.}
-
-\aufgabe[5cm]{Zeichne den Graphen von \(f(x)\).}
 \end{document}

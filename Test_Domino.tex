@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{LehrerTex}
+\usepackage[a4paper,margin=0cm,nohead,nofoot]{geometry}
+
+\begin{document}
+
+\section*{Domino mit default Höhe (1.0)}
+\begin{domino}
+A & B & C & D & E & F \\ \hdashline
+1 & 2 & 3 & 4 & 5 & 6 \\
+\end{domino}
+
+\section*{Domino mit Höhe 1.5}
+\begin{domino}[1.5]
+X & Y & Z & 1 & 2 & 3 \\ \hdashline
+A & B & C & D & E & F \\
+\end{domino}
+
+\section*{Domino mit Höhe 2.0}
+\begin{domino}[2.0]
+7 & 8 & 9 & 10 & 11 & 12 \\ \hdashline
+Q & R & S & T & U & V \\
+\end{domino}
+
+\section*{Domino mit Höhe 0.8}
+\begin{domino}[0.8]
+a & b & c & d & e & f \\ \hdashline
+1 & 1 & 1 & 1 & 1 & 1 \\
+\end{domino}
+
+\end{document}

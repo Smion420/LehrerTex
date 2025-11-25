@@ -1,0 +1,76 @@
+% lehrercommands.sty
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{LehrerTex}[2025/02/21 v0.1 Zusatzbefehle für Lehrer]
+
+% --------------------------------------------------
+% Pakete laden, die deine Macros benötigen
+% (nur die NÖTIGEN! nicht den ganzen Overkill)
+% --------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{xparse}
+\RequirePackage{tikz}
+% array must be loaded before arydshln so arydshln can patch array's
+% column preamble parsing (otherwise ':' in the preamble is illegal).
+\RequirePackage{array}     % für feste Spaltenbreiten
+\RequirePackage{arydshln}  % für gestrichelte Linien
+
+% --------------------------------------------------
+% Eigene Befehle
+% --------------------------------------------------
+% Zahlenmengen
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+
+% Zahlenpyramide
+%Wird so benutzt: 
+%\zahlenpyramide{{$\frac{5}{6}$,,,20},{1,,3}, {0,}, {10}}
+\newcommand\zahlenpyramide[1]{
+\begin{tikzpicture}
+\foreach[count=\zeilennummer] \zeile in {#1} {
+\foreach[count=\zahlennummer] \zahl in \zeile {
+\pgfmathsetmacro\x{\zahlennummer + 0.5 * \zeilennummer}
+\pgfmathsetmacro\y{\zeilennummer}
+\draw (\x, \y) rectangle ++(1,1);
+\node at (\x + 0.5, \y + 0.5) {\zahl};
+} 
+}
+\end{tikzpicture}
+
+}
+%------------------------------------------------
+%Dominosteine
+% Feste Zeilenhöhe (default 1, Multiplikator für Zeilenhöhe)
+\newcommand{\dominorowstretch}{1}
+
+% Spaltendefinition: 6 Spalten, gleich breit
+% Breite pro Spalte: \textwidth / 6 (kein zusätzlicher Spaltenabstand)
+\newcolumntype{C}{>{\centering\arraybackslash}p{\dimexpr\textwidth/6\relax}}
+
+% Environment mit optionalem Höhen-Multiplikator
+% Verwendung: \begin{domino}[2.5] ... \end{domino}  (2.5x normale Zeilenhöhe)
+% oder: \begin{domino} ... \end{domino}  (nutzt default 1.0)
+\NewDocumentEnvironment{domino}{O{1}}
+{%
+  \setlength{\tabcolsep}{0pt}% Keine Spaltenabstände
+  \renewcommand{\dominorowstretch}{#1}%
+  \renewcommand{\arraystretch}{#1}%
+  \begin{tabular}{C|C:C|C:C|C}
+  \hdashline
+}
+{%
+  \hdashline
+  \end{tabular}
+}
+
+
+
+
+
+% --------------------------------------------------
+% Ende der Datei
+% --------------------------------------------------
+\endinput
